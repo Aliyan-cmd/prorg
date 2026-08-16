@@ -1,0 +1,27 @@
+{
+  "name": "prorg",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Construction Project Management Platform",
+  "scripts": {
+    "dev": "pnpm --parallel --filter './apps/*' dev",
+    "dev:web": "pnpm --filter @prorg/web dev",
+    "dev:server": "pnpm --filter @prorg/server dev",
+    "build": "pnpm --filter './packages/*' build && pnpm --filter './apps/*' build",
+    "lint": "pnpm --recursive lint",
+    "format": "prettier --write .",
+    "typecheck": "pnpm --recursive typecheck",
+    "db:generate": "pnpm --filter @prorg/server db:generate",
+    "db:migrate": "pnpm --filter @prorg/server db:migrate",
+    "db:seed": "pnpm --filter @prorg/server db:seed",
+    "db:studio": "pnpm --filter @prorg/server db:studio"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
